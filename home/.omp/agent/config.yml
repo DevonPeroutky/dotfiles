@@ -1,0 +1,35 @@
+modelRoles:
+  slow: openai-codex/gpt-6.3-astra:xhigh
+  THINKER: openai-codex/gpt-6.3-astra:max
+  smol: openai-codex/gpt-6-luna
+  OSS: OpenRouter/deepseek/deepseek-v4.1-flash-1214
+  plan: openai-codex/gpt-6.3-astra:xhigh
+  task: "@default"
+symbolPreset: nerd
+composer:
+  shape: rule
+theme:
+  dark: titanium
+  light: light
+update:
+  auto: true
+setupVersion: 3
+defaultThinkingLevel: auto
+task:
+  agentModelOverrides:
+    scout: huggingface/deepseek-ai/DeepSeek-V4.1-Flash-1214
+    plan-reviewer: openai-codex/gpt-6.3-astra
+    changes-reviewer: openai-codex/gpt-6.2-sol
+    task: openrouter/deepseek/deepseek-v4.1-flash-1214
+statusLine:
+  preset: default
+proseOnlyThinking: true
+hideThinkingBlock: true
+display:
+  toolActivity: concise
+memory:
+  backend: sharpshooter
+github:
+  enabled: true
+dev:
+  autoqaConsent: denied

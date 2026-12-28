@@ -4,7 +4,7 @@ Back up conflicts and link configuration from a checkout
 
 ### Synopsis
 
-Link the explicitly managed configuration into your home directory. Existing conflicts are backed up. With --install, install Homebrew and mise packages before changing links. Requires Apple Silicon macOS and an existing checkout.
+Link the explicitly managed configuration into your home directory. Existing conflicts are backed up. With --install, install Homebrew and mise packages and restore Oh My Pi (OMP) user plugins, CAD and skills before changing links. The plugin marketplace requires GitHub SSH access. Requires Apple Silicon macOS and an existing checkout.
 
 ```
 dotfiles setup [flags]
@@ -21,7 +21,7 @@ dotfiles setup [flags]
 
 ```
   -h, --help          help for setup
-      --install       Install declared Homebrew and mise packages before linking
+      --install       Install Homebrew, mise and OMP dependencies before linking (requires GitHub SSH)
       --repo string   Existing checkout path (defaults to current directory) (default ".")
 ```
 

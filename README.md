@@ -1,6 +1,6 @@
 # Mac dotfiles
 
-Shell, Neovim, and Neovide configuration shared across Macs. Configuration lives
+Shell, Neovim, Neovide, and Oh My Pi configuration shared across Macs. Configuration lives
 in `home/`, mirroring its destination beneath your home directory. Setup creates
 absolute symlinks into this checkout; keep it where you want it to live.
 
@@ -8,6 +8,7 @@ absolute symlinks into this checkout; keep it where you want it to live.
 
 Only Apple Silicon macOS is supported. Install Apple's Command Line Tools
 (`xcode-select --install`) and [Homebrew](https://brew.sh/) first.
+For `--install`, configure GitHub SSH access to `DevonPeroutky/plugins` first.
 
 Install the CLI once per Mac. These commands download the latest stable
 executable from [GitHub Releases](https://github.com/DevonPeroutky/dotfiles/releases),
@@ -62,20 +63,29 @@ Commands use the current directory as the checkout by default. From elsewhere,
 pass `--repo ~/Development/dotfiles` to setup or doctor. Setup adds `~/.local/bin`
 to your shell's PATH, so the command remains available in new shells.
 
-For future CLI versions, run just:
+On an existing Mac, update both the checkout and the CLI, then rerun setup:
 
 ```sh
+cd ~/Development/dotfiles
+git pull --ff-only
 dotfiles self-update
+dotfiles setup --install
+dotfiles doctor
 ```
-
-You do not need to repeat the download and installation block. Configuration
-updates are separate: run `git pull --ff-only` in the checkout.
 
 `--install` installs the Brewfile packages without upgrading existing packages,
 then installs the Node LTS and pnpm versions declared in mise. Homebrew owns
 applications and system tools, including uv; mise owns Node and pnpm. Versions
 float deliberately: this reproduces configuration, rather than freezing the
 entire machine. See [mise's global configuration documentation](https://mise.jdx.dev/configuration).
+
+Homebrew installs Oh My Pi (`omp`). Setup with `--install` restores the user
+plugins listed in [packages/omp.json](packages/omp.json) from the GitHub SSH
+marketplace, installs the `cad` command with uv if missing, and copies only the
+listed skills from the pinned text-to-cad revision into `~/.omp/agent/skills`.
+It leaves installed plugins, enablement, existing skills and other agents alone.
+Use the default OMP profile and directory layout. Resolve conflicting skills
+or marketplace registrations manually, then rerun setup.
 
 Run `dotfiles setup` to link configuration without installing tools. Both modes
 can be run repeatedly. Installation failures stop setup before links are changed.
@@ -98,6 +108,11 @@ Setup backs up each conflicting file, directory, or symlink beside its original
 location with a `.dotfiles-backup.<timestamp>.<pid>` suffix. A whole existing
 Neovim directory is backed up before its replacement is linked. Review and remove
 backups yourself when satisfied; old shell backups may contain secrets.
+
+Only `~/.omp/agent/config.yml` is linked. OMP's `/settings` writes through this
+link into a **public checkout**. Review changes before committing. Never put
+credentials in the YAML; authenticate on each Mac separately. Sessions,
+credentials, memories, caches and plugin registries stay local.
 
 When an existing unmanaged `~/.config/zsh/env.zsh` is present, setup first copies
 it to `~/.config/zsh/secrets.zsh` with mode 600, unless a secrets file already

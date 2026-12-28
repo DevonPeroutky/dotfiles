@@ -22,7 +22,7 @@ func New(version string) *cobra.Command {
 	var install bool
 	setup := &cobra.Command{
 		Use: "setup", Short: "Back up conflicts and link configuration from a checkout",
-		Long:    "Link the explicitly managed configuration into your home directory. Existing conflicts are backed up. With --install, install Homebrew and mise packages before changing links. Requires Apple Silicon macOS and an existing checkout.",
+		Long:    "Link the explicitly managed configuration into your home directory. Existing conflicts are backed up. With --install, install Homebrew and mise packages and restore Oh My Pi (OMP) user plugins, CAD and skills before changing links. The plugin marketplace requires GitHub SSH access. Requires Apple Silicon macOS and an existing checkout.",
 		Example: "  dotfiles setup\n  dotfiles setup --install --repo ~/Development/dotfiles",
 		Args:    cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
@@ -34,11 +34,11 @@ func New(version string) *cobra.Command {
 		},
 	}
 	setup.Flags().StringVar(&repo, "repo", ".", "Existing checkout path (defaults to current directory)")
-	setup.Flags().BoolVar(&install, "install", false, "Install declared Homebrew and mise packages before linking")
+	setup.Flags().BoolVar(&install, "install", false, "Install Homebrew, mise and OMP dependencies before linking (requires GitHub SSH)")
 	var doctorRepo string
 	doctor := &cobra.Command{
 		Use: "doctor", Short: "Check configuration and installed tools without changing files",
-		Long:    "Check managed links, Homebrew packages, commands on PATH, fonts, and private secrets permissions. Report all findings and exit nonzero when attention is needed. Requires Apple Silicon macOS and an existing checkout.",
+		Long:    "Check managed links, Homebrew packages, commands on PATH, Oh My Pi (OMP) marketplace, user plugins, CAD and skills, fonts, and private secrets permissions. Report all findings and exit nonzero when attention is needed. Requires Apple Silicon macOS and an existing checkout.",
 		Example: "  dotfiles doctor\n  dotfiles doctor --repo ~/Development/dotfiles",
 		Args:    cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {

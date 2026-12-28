@@ -13,6 +13,9 @@ import (
 )
 
 func Setup(ctx context.Context, repo, home string, install bool, stdout, stderr io.Writer) error {
+	if err := defaultOMPProfile(home); err != nil {
+		return err
+	}
 	for _, relative := range append(config.Managed(), ".config/zsh/secrets.zsh") {
 		if err := safeParent(home, relative); err != nil {
 			return err
@@ -24,6 +27,9 @@ func Setup(ctx context.Context, repo, home string, install bool, stdout, stderr 
 	if install {
 		if err := installTools(ctx, repo, stdout, stderr); err != nil {
 			return err
+		}
+		if err := installOMP(ctx, repo, home, stdout, stderr); err != nil {
+			return fmt.Errorf("restore OMP dependencies: %w", err)
 		}
 	}
 	if err := migrateSecrets(repo, home, stdout); err != nil {

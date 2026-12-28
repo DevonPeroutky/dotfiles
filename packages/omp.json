@@ -1,0 +1,12 @@
+{
+  "marketplace": {
+    "name": "devonperoutky-plugins",
+    "source": "git@github.com:DevonPeroutky/plugins.git",
+    "plugins": ["adr", "plan-review", "review-changes"]
+  },
+  "textToCad": {
+    "version": "0.11.30",
+    "revision": "284418ec7c83a0fa44473771aa8beefbf6d4c94c",
+    "skills": ["cad", "engineering-drawing", "fea", "implicits", "pcb", "print3d", "render", "robot-simulation", "sendcutsend"]
+  }
+}

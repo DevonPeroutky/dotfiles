@@ -4,7 +4,7 @@ Check configuration and installed tools without changing files
 
 ### Synopsis
 
-Check managed links, Homebrew packages, commands on PATH, fonts, and private secrets permissions. Report all findings and exit nonzero when attention is needed. Requires Apple Silicon macOS and an existing checkout.
+Check managed links, Homebrew packages, commands on PATH, Oh My Pi (OMP) marketplace, user plugins, CAD and skills, fonts, and private secrets permissions. Report all findings and exit nonzero when attention is needed. Requires Apple Silicon macOS and an existing checkout.
 
 ```
 dotfiles doctor [flags]

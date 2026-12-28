@@ -9,7 +9,10 @@ import (
 
 // Managed returns the explicit destinations beneath the user's home directory.
 func Managed() []string {
-	return []string{".zprofile", ".zshrc", ".config/zsh/env.zsh", ".config/zsh/aliases.zsh", ".config/zsh/tools.zsh", ".config/mise/config.toml", ".config/nvim"}
+	return []string{
+		".zprofile", ".zshrc", ".config/zsh/env.zsh", ".config/zsh/aliases.zsh", ".config/zsh/tools.zsh",
+		".config/mise/config.toml", ".config/nvim", ".omp/agent/config.yml",
+	}
 }
 
 // Resolve validates a checkout and returns its canonical absolute path.
@@ -22,7 +25,7 @@ func Resolve(path string) (string, error) {
 	if err != nil {
 		return "", fmt.Errorf("resolve checkout %s: %w", absolute, err)
 	}
-	required := []string{"packages/Brewfile"}
+	required := []string{"packages/Brewfile", "packages/omp.json"}
 	for _, relative := range Managed() {
 		required = append(required, filepath.Join("home", relative))
 	}

@@ -1,3 +1,4 @@
+tap "can1357/tap"
 brew "git"
 brew "fzf"
 brew "fd"
@@ -6,6 +7,7 @@ brew "mise"
 brew "neovim"
 brew "worktrunk"
 brew "uv"
+brew "can1357/tap/omp", trusted: true
 
 cask "codex"
 cask "neovide-app"

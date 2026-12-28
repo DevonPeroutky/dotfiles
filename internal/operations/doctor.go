@@ -31,9 +31,16 @@ func Doctor(ctx context.Context, repo, home string, stdout, stderr io.Writer) er
 			missing("Brewfile package check failed; run dotfiles setup --install with this checkout: " + err.Error())
 		}
 	}
-	for _, tool := range []string{"git", "fzf", "fd", "wget", "mise", "nvim", "wt", "codex", "neovide", "uv", "node", "pnpm"} {
+	for _, tool := range []string{"git", "fzf", "fd", "wget", "mise", "nvim", "wt", "codex", "neovide", "uv", "node", "pnpm", "omp"} {
 		if _, err := exec.LookPath(tool); err != nil {
 			missing("Command not on PATH: " + tool + " (open a new login shell after setup)")
+		}
+	}
+	if plan, err := inspectOMP(repo, home); err != nil {
+		missing("OMP: " + err.Error())
+	} else {
+		for _, item := range plan.missing() {
+			missing("Missing OMP " + item + "; run dotfiles setup --install with this checkout")
 		}
 	}
 	if !nerdFontInstalled(home) {

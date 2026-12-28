@@ -13,6 +13,12 @@ local.zsh
 *.dotfiles-backup.*
 __pycache__/
 
+# Only OMP's shared settings belong in the checkout.
+/home/.omp/*
+!/home/.omp/agent/
+/home/.omp/agent/*
+!/home/.omp/agent/config.yml
+
 # Go CLI build output.
 /dotfiles
 /dist/
